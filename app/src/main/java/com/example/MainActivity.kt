@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.review.InAppReviewAndShareManager
+
 import androidx.activity.result.contract.ActivityResultContracts
 import com.example.update.InAppUpdateController
 import com.example.update.InAppUpdateHost
@@ -31,6 +33,8 @@ import com.example.viewmodel.ActiveScreen
 import com.example.viewmodel.GameLauncherViewModel
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppReviewAndShareManager: InAppReviewAndShareManager
+
     private lateinit var inAppUpdateController: InAppUpdateController
 
     private val inAppUpdateLauncher = registerForActivityResult(
@@ -44,6 +48,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppReviewAndShareManager = InAppReviewAndShareManager(this).also {
+            it.recordAppLaunch()
+        }
         inAppUpdateController = InAppUpdateController(this).also {
             it.attach(inAppUpdateLauncher)
         }
